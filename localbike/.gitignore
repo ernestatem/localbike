@@ -1,4 +1,10 @@
-
 target/
 dbt_packages/
 logs/
+.venv/
+dbt-env/
+datasets/
+*.json
+.env
+.vscode/
+*.log
