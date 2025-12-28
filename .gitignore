@@ -8,3 +8,5 @@ datasets/
 .env
 .vscode/
 *.log
+venv/
+requirements.txt
