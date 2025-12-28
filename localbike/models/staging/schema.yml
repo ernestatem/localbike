@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Staging des commandes : nettoyage léger, typage, préparation pour les modèles intermédiaires."
+    columns:
+      - name: order_id
+        description: "Identifiant unique de la commande."
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        description: "Client ayant passé la commande."
+        tests:
+          - not_null
+
+      - name: store_id
+      - name: store_id
+        description: "Magasin qui a traité la commande."
+        tests:
+          - not_null
+
+      - name: order_status
+        description: "Statut de la commande (selon la source)."
+        tests:
+          - not_null
+
+      - name: order_date
+        description: "Date de création de la commande."
+        tests:
+          - not_null
+          
+      - name: required_date
+        description: "Date promise lors de la création de la commande"
+
+      - name: shipped_date
+        description: "Date réelle d’expédition de la commande"
+ 
+      - name: staff_id
+        description: "Employé qui a traité la commande."
+        tests:
+          - not_null
