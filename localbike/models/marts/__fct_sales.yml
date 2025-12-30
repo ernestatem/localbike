@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: fct_sales
+    description: "Table de faits des ventes au grain ligne de commande (order_id, item_id)."
+
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+            - order_id
+            - item_id
+
+    columns:
+      - name: order_id
+        description: "Identifiant de la commande."
+        tests:
+          - not_null
+
+      - name: item_id
+        description: "Identifiant de la ligne dans la commande."
+        tests:
+          - not_null
+
+      - name: order_date
+        description: "Date de la commande."
+        tests:
+          - not_null
+
+      - name: store_id
+        description: "Identifiant du magasin."
+        tests:
+          - not_null
+
+      - name: store_name
+        description: "Nom du magasin."
+        tests:
+          - not_null
+
+      - name: customer_id
+        description: "Identifiant du client."
+        tests:
+          - not_null
+
+      - name: product_id
+        description: "Identifiant du produit."
+        tests:
+          - not_null
+
+      - name: quantity
+        description: "Quantité sur la ligne article dans la commande."
+        tests:
+          - not_null
+
+      - name: discount
+        description: "Taux de remise."
+        tests:
+          - not_null
+
+      - name: net_revenue
+        description: "Revenu net de la ligne article dans la commande."
+        tests:
+          - not_null

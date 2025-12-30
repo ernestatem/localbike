@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: int_order_items_enriched
+    description: >
+      Table intermédiaire enrichie au grain ligne de commande (order_id + item_id).
+      Jointure orders + order_items + products + stores et calcul des métriques (unit_price, gross/net revenue, discount).
+      Sert de base aux marts orientés revenu et performance opérations.
+
+    columns:
+      - name: order_id
+        description: "Identifiant de la commande."
+        tests:
+          - not_null
+
+      - name: item_id
+        description: "Identifiant de la ligne dans la commande (unique uniquement dans la commande)."
+        tests:
+          - not_null
+
+      - name: product_id
+        description: "Identifiant du produit vendu."
+        tests:
+          - not_null
+
+      - name: store_id
+        description: "Identifiant du magasin associé à la commande."
+        tests:
+          - not_null
+
+      - name: order_date
+        description: "Date de création de la commande."
+        tests:
+          - not_null
+
+      - name: quantity
+        description: "Quantité vendue sur la ligne article dans la commande."
+        tests:
+          - not_null
+
+      - name: list_price
+        description: "Prix catalogue au niveau ligne article dans la commande (avant remise)."
+        tests:
+          - not_null
+
+      - name: discount
+        description: "Taux de remise appliqué à la ligne article dans la commande (0 à 1)."
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+                inclusive: true
+
+      - name: unit_price
+        description: "Prix unitaire payé après remise : list_price * (1 - discount)."
+        tests:
+          - not_null
+
+      - name: gross_revenue
+        description: "Revenu brut de la ligne article dans la commande : quantity * list_price"
+        tests:
+          - not_null
+
+      - name: discount_amount
+        description: "Montant de remise : quantity * list_price * discount"
+        tests:
+          - not_null
+
+      - name: net_revenue
+        description: "Revenu net de la ligne article dans la commande : quantity * list_price * (1 - discount)"
+        tests:
+          - not_null

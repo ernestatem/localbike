@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Staging des clients : nettoyage et typage des données clients."
+    columns:
+      - name: customer_id
+        description: "Identifiant unique du client."
+        tests:
+          - not_null
+          - unique
+
+      - name: email
+        description: "Adresse email du client."
+      
+      - name: city
+        description: "Ville du client."
+
+      - name: state
+        description: "État du client."

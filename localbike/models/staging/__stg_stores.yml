@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: stg_stores
+    description: "Staging des magasins : nettoyage et typage des informations magasins."
+    columns:
+      - name: store_id
+        description: "Identifiant unique du magasin."
+        tests:
+          - not_null
+          - unique
+
+      - name: store_name
+        description: "Nom du magasin."

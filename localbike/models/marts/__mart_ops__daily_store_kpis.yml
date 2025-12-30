@@ -1,0 +1,44 @@
+# models/marts/mart_ops__daily_store_kpis.yml
+version: 2
+
+models:
+  - name: mart_ops__daily_store_kpis
+    description: "KPIs journaliers par magasin (ventes uniquement). Grain : order_date x store_id."
+
+    tests:
+       - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - order_date
+              - store_name
+
+    columns:
+      - name: order_date
+        description: "Jour de mesure."
+        tests:
+          - not_null
+
+      - name: store_name
+        description: "Magasin."
+        tests:
+          - not_null
+
+      - name: orders_count
+        description: "Nombre de commandes distinctes (ventes uniquement)."
+        tests:
+          - not_null
+
+      - name: net_revenue_sales
+        description: "Chiffre d'affaires net (ventes uniquement)."
+        tests:
+          - not_null
+
+      - name: discount_amount_sales
+        description: "Montant total des remises (ventes uniquement)."
+        tests:
+          - not_null
+
+      - name: avg_order_value
+        description: "Panier moyen : net_revenue_sales / orders_count."
+        tests:
+          - not_null

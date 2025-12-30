@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_products
+    description: "Staging des produits : typage et nettoyage léger."
+    columns:
+      - name: product_id
+        description: "Identifiant du produit."
+        tests: 
+          - not_null
+          - unique
+
+      - name: product_name
+        description: "Nom du produit."
+
+      - name: brand_id
+        description: "Identifiant de la marque du produit."
+
+      - name: category_id
+        description: "Identifiant de la catégorie du produit."
+
