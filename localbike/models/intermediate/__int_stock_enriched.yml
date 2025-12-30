@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: int_stock_enriched
+    description: >
+      Table intermédiaire enrichie au grain (store_id, product_id).
+      Jointure stocks + products + stores et création d'indicateurs Ops (rupture, stock faible, statut stock)
+      pour faciliter l'analyse des risques de stock par magasin et produit.
+
+    columns:
+      - name: store_id
+        description: "Identifiant du magasin."
+        tests:
+          - not_null
+
+      - name: product_id
+        description: "Identifiant du produit."
+        tests:
+          - not_null
+
+      - name: stock_quantity
+        description: >
+          Quantité en stock pour le couple (store_id, product_id).
+          Peut être 0 (stock nul) et potentiellement négative en cas d'ajustements selon la source.
+        tests:
+          - not_null
+
+      - name: product_name
+        description: "Nom du produit (venant de la dimension produits)."
+
+      - name: brand_id
+        description: "Identifiant de la marque du produit."
+
+      - name: category_id
+        description: "Identifiant de la catégorie du produit."
+
+      - name: store_name
+        description: "Nom du magasin."
+
+      - name: is_out_of_stock
+        description: "Vrai si stock_quantity <= 0. Null si stock_quantity est null."
+        tests:
+          - not_null
+
+      - name: is_low_stock
+        description: "Vrai si 0 < stock_quantity <= 5. Null si stock_quantity est null."
+        tests:
+          - not_null
+
+      - name: stock_status
+        description: >
+          Catégorisation BI-friendly du niveau de stock:
+          unknown / out_of_stock / low_stock / normal_stock / over_stock
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - unknown
+                  - out_of_stock
+                  - low_stock
+                  - normal_stock
+                  - over_stock

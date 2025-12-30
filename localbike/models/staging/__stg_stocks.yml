@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: stg_stocks
+    description: "Staging des stocks par magasin et produit."
+    columns:
+      - name: store_id
+        tests: 
+          - not_null
+
+      - name: product_id
+        tests: 
+          - not_null
+
+      - name: quantity
+        tests: 
+          - not_null

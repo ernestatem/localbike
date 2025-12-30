@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_order_items
+    description: "Staging des lignes de commande : typage et nettoyage léger."
+    columns:
+      - name: order_id
+        tests: 
+          - not_null
+
+      - name: item_id
+        description: "Identifiant de la ligne de commande. Unique uniquement au sein d'une commande (order_id)."
+        tests:
+           - not_null
+
+      - name: product_id
+        tests: 
+           - not_null
+
+      - name: quantity
+        tests: 
+           - not_null
+
+      - name: list_price
+        description: "Prix catalogue du produit au moment de la vente"
+        tests: 
+           - not_null

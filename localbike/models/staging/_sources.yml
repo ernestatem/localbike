@@ -1,9 +1,0 @@
-version: 2
-
-sources:
-  - name: localbike
-    database: "{{ target.project }}"
-    schema: localbike 
-    tables:
-      - name: orders
-        description: "Table brute des commandes"

@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: int_orders_enriched
+    description: >
+      Table intermédiaire enrichie au grain commande (order_id).
+      Jointure orders + customers + stores et création d'indicateurs Ops (expédition, retard, statut d'expédition).
+      Sert de base aux analyses opérationnelles par magasin et au pilotage des délais.
+
+    columns:
+      - name: order_id
+        description: "Identifiant unique de la commande."
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        description: "Identifiant du client."
+        tests:
+          - not_null
+
+      - name: store_id
+        description: "Identifiant du magasin associé à la commande."
+        tests:
+          - not_null
+
+      - name: order_status
+        description: "Statut de la commande (tel que fourni par la source)."
+        tests:
+          - not_null
+
+      - name: order_date
+        description: "Date de création de la commande."
+        tests:
+          - not_null
+
+      - name: required_date
+        description: "Date attendue/promesse client. Peut être NULL."
+
+      - name: shipped_date
+        description: "Date d'expédition réelle. NULL si la commande n'est pas expédiée."
+
+      - name: is_shipped
+        description: "Vrai si shipped_date est renseignée."
+        tests:
+          - not_null
+
+      - name: shipped_on_time
+        description: >
+          Vrai si la commande est expédiée au plus tard à required_date.
+          NULL si shipped_date ou required_date est NULL.
+
+      - name: shipping_delay_days
+        description: >
+          Délai d'expédition en jours (shipped_date - order_date).
+          NULL si shipped_date est NULL.
+
+      - name: promised_lead_time_days
+        description: >
+          Délai promis en jours (required_date - order_date).
+          NULL si required_date est NULL.
+
+      - name: shipping_status
+        description: >
+          Statut d'expédition BI-friendly:
+          not_shipped / shipped_unknown_sla / shipped_on_time / shipped_late
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - not_shipped
+                  - shipped_unknown_sla
+                  - shipped_on_time
+                  - shipped_late

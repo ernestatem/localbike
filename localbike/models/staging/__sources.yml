@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: localbike
+    database: "{{ target.project }}"
+    schema: localbike 
+    tables:
+      - name: orders
+        description: "Table brute des commandes"
+      - name: customers
+        description: "Table brute des clients"
+      - name: order_items
+        description: "Table brute des articles commandés"
+      - name: products
+        description: "Table brute du catalogue produits"
+      - name: stocks
+        description: "Table brute du stock des articles"
+      - name: stores
+        description: "Table brute des magasins"
