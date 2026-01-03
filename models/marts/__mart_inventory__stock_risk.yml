@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: mart_inventory__stock_risk
+    description: >
+      Mart BI pour l’analyse des risques de rupture de stock par magasin et produit.
+      Les ventes sont calculées sur une fenêtre de 30 jours ancrée sur la dernière
+      date de vente disponible afin de fonctionner même avec des données historiques.
+
+    columns:
+      - name: store_name
+        description: "Nom du magasin."
+        tests:
+          - not_null
+
+      - name: product_name
+        description: "Nom du produit."
+
+      - name: brand_id
+        description: "Identifiant de la marque."
+
+      - name: category_id
+        description: "Identifiant de la catégorie."
+
+      - name: stock_quantity
+        description: "Quantité actuellement en stock pour le couple magasin-produit."
+        tests:
+          - not_null
+
+      - name: quantity_sold_last_30d
+        description: >
+          Quantité vendue sur les 30 jours précédant la dernière date de vente observée.
+        tests:
+          - not_null
+
+      - name: days_of_cover
+        description: >
+          Nombre estimé de jours de couverture du stock basé sur les ventes observées
+          sur la fenêtre de 30 jours. Null si aucune vente sur la période.
+
+      - name: stock_status
+        description: "Statut de stock issu de la couche intermediate."
+
+      - name: is_out_of_stock
+        description: "Indique si le stock est nul ou négatif."
+        tests:
+          - not_null
+
+      - name: is_low_stock
+        description: "Indique si le stock est faible."
+        tests:
+          - not_null
+
+      - name: stock_risk_level
+        description: >
+          Niveau de risque stock synthétique :
+          - critical : stock nul ou négatif
+          - high : stock faible
+          - medium : couverture inférieure à 7 jours
+          - low : stock suffisant
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - critical
+                  - high
+                  - medium
+                  - low

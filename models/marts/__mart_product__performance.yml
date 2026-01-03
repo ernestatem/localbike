@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: mart_product__performance
+    description: >
+      Mart BI de performance produit. Contient des KPI all-time et sur une fenêtre
+      de 30 jours ancrée sur la dernière date de vente disponible (max(order_date)),
+      afin de fonctionner même avec des données historiques.
+
+    columns:
+      - name: product_id
+        description: "Identifiant unique du produit."
+        tests:
+          - not_null
+          - unique
+
+      - name: product_name
+        description: "Nom du produit."
+        tests:
+          - not_null
+
+      - name: brand_id
+        description: "Identifiant de la marque du produit."
+
+      - name: category_id
+        description: "Identifiant de la catégorie du produit."
+
+      - name: model_year
+        description: "Année du modèle."
+
+      - name: orders_count_all_time
+        description: "Nombre de commandes distinctes contenant le produit (all-time)."
+        tests:
+          - not_null
+
+      - name: qty_sold_all_time
+        description: "Quantité vendue (quantity > 0) all-time."
+        tests:
+          - not_null
+
+      - name: net_revenue_all_time
+        description: "Revenu net all-time (inclut l’impact des retours si net_revenue est négatif)."
+        tests:
+          - not_null
+
+      - name: discount_amount_all_time
+        description: "Montant total des remises sur les ventes (quantity > 0) all-time."
+        tests:
+          - not_null
+
+      - name: orders_count_last_30d
+        description: >
+          Nombre de commandes distinctes contenant le produit sur les 30 jours précédant
+          la dernière date de vente observée.
+        tests:
+          - not_null
+
+      - name: qty_sold_last_30d
+        description: "Quantité vendue (quantity > 0) sur la fenêtre 30 jours ancrée."
+        tests:
+          - not_null
+
+      - name: net_revenue_last_30d
+        description: "Revenu net sur la fenêtre 30 jours ancrée."
+        tests:
+          - not_null
+
+      - name: discount_amount_last_30d
+        description: "Montant des remises sur ventes (quantity > 0) sur la fenêtre 30 jours ancrée."
+        tests:
+          - not_null
